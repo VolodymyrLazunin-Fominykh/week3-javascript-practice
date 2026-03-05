@@ -3,10 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Exercises JS</title>
-    <script src="./exercises/exercises.js"></script>
+    <title>JavaScript DOM Playground</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body style="background-color: rgb(24, 22, 22);">
-   <h1>Hi, Learning File</h1> 
+<body>
+    <h1 id="pageTitle">DOM Manipulation Practice</h1>
+
+    <!-- Exercise 1: Change text -->
+    <section class="demo-section">
+        <h2>1. Change Text Content</h2>
+        <p id="demoText">This text will change when you click the button.</p>
+        <button onclick="changeText()">Change Text</button>
+        <button onclick="resetText()">Reset</button>
+    </section>
+
+    <!-- Exercise 2: Change styles -->
+    <section class="demo-section">
+        <h2>2. Change Styles</h2>
+        <div id="colorBox" class="color-box">I change colors!</div>
+        <div class="btn-group">
+            <button onclick="changeColor('red')">Red</button>
+            <button onclick="changeColor('blue')">Blue</button>
+            <button onclick="changeColor('green')">Green</button>
+            <button onclick="changeColor('#8B1A1A')">Maroon</button>
+        </div>
+    </section>
+
+    <!-- Exercise 3: Show/hide -->
+    <section class="demo-section">
+        <h2>3. Show / Hide Elements</h2>
+        <button onclick="toggleBox()">Toggle Hidden Box</button>
+        <div id="hiddenBox" class="hidden-box" style="display:none">
+            <p>I was hidden but now I'm visible! 👋</p>
+        </div>
+    </section>
+
+    <!-- Exercise 4: Add list items -->
+    <section class="demo-section">
+        <h2>4. Add Items Dynamically</h2>
+        <div class="add-item-wrapper">
+            <input type="text" id="skillInput" placeholder="Enter a skill (e.g., HTML)">
+            <button onclick="addSkill()">Add Skill</button>
+        </div>
+        <ul id="skillList">
+            <li>HTML</li>
+            <li>CSS</li>
+        </ul>
+    </section>
+
+    <!-- Exercise 5: Counter -->
+    <section class="demo-section">
+        <h2>5. Interactive Counter</h2>
+        <div class="counter-display">
+            <button onclick="decrement()">−</button>
+            <span id="counter">0</span>
+            <button onclick="increment()">+</button>
+        </div>
+        <button onclick="resetCounter()">Reset</button>
+    </section>
+
+    <script src="./exercises/main.js"></script>
 </body>
-</html>m
+</html>

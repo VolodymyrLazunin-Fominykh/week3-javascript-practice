@@ -45,7 +45,7 @@ let myName = "Volodymyr";
 let message = `My name is ${myName} and I am ${age} years old`;
 console.log(message);
 ```
-# Day 15 Notes - JS Variables & Functions
+# Day 16 Notes - JS Variables & Functions
 
 ## Key Rules
 - Use const by default
@@ -71,3 +71,96 @@ Math.random()             // 0.something random
 const name = "World";
 const greeting = `Hello, ${name}! Today is ${new Date().toDateString()}`;
 // Better than: "Hello, " + name + "!"
+
+# Day 16 Notes - DOM Manipulation
+
+## The DOM = Document Object Model
+The browser reads your HTML and creates a "tree" of objects.
+JavaScript can access and change any part of this tree!
+
+## Selecting Elements
+const el = document.querySelector(".class");    // First match
+const el = document.querySelector("#id");       // By ID
+const el = document.getElementById("myId");    // By ID (older)
+const all = document.querySelectorAll(".items"); // All matches (array-like)
+
+## Changing Content
+el.textContent = "New text";       // Change text
+el.innerHTML = "<strong>Bold</strong>"; // Change HTML (careful!)
+
+## Changing Styles
+el.style.color = "red";
+el.style.backgroundColor = "blue";
+el.style.display = "none";         // Hide
+el.style.display = "block";        // Show
+
+## Changing Classes (BETTER than inline styles)
+el.classList.add("active");        // Add class
+el.classList.remove("active");     // Remove class
+el.classList.toggle("active");     // Add if not there, remove if there
+el.classList.contains("active");   // Check if has class (true/false)
+
+## Changing Attributes
+el.setAttribute("href", "https://example.com");
+el.getAttribute("href");
+el.removeAttribute("disabled");
+
+## Creating New Elements
+const newDiv = document.createElement("div");
+newDiv.textContent = "I'm new!";
+newDiv.classList.add("my-class");
+document.body.appendChild(newDiv);
+
+## Order of Operations (CRITICAL!)
+// JavaScript runs BEFORE the HTML is loaded if in <head>
+// Always put scripts at END of <body>, or use:
+document.addEventListener("DOMContentLoaded", () => {
+    // Your code here - runs after HTML is loaded
+});
+
+# Day 16 Notes - DOM Manipulation
+
+## The DOM = Document Object Model
+The browser reads your HTML and creates a "tree" of objects.
+JavaScript can access and change any part of this tree!
+
+## Selecting Elements
+const el = document.querySelector(".class");    // First match
+const el = document.querySelector("#id");       // By ID
+const el = document.getElementById("myId");    // By ID (older)
+const all = document.querySelectorAll(".items"); // All matches (array-like)
+
+## Changing Content
+el.textContent = "New text";       // Change text
+el.innerHTML = "<strong>Bold</strong>"; // Change HTML (careful!)
+
+## Changing Styles
+el.style.color = "red";
+el.style.backgroundColor = "blue";
+el.style.display = "none";         // Hide
+el.style.display = "block";        // Show
+
+## Changing Classes (BETTER than inline styles)
+el.classList.add("active");        // Add class
+el.classList.remove("active");     // Remove class
+el.classList.toggle("active");     // Add if not there, remove if there
+el.classList.contains("active");   // Check if has class (true/false)
+
+## Changing Attributes
+el.setAttribute("href", "https://example.com");
+el.getAttribute("href");
+el.removeAttribute("disabled");
+
+## Creating New Elements
+const newDiv = document.createElement("div");
+newDiv.textContent = "I'm new!";
+newDiv.classList.add("my-class");
+document.body.appendChild(newDiv);
+
+## Order of Operations (CRITICAL!)
+// JavaScript runs BEFORE the HTML is loaded if in <head>
+// Always put scripts at END of <body>, or use:
+document.addEventListener("DOMContentLoaded", () => {
+    // Your code here - runs after HTML is loaded
+});
+```
